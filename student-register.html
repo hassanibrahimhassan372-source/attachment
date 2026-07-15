@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration – AttachLink</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="register-page">
+
+<form class="register-form" id="studentRegisterForm" novalidate>
+
+  <div class="form-icon">📝</div>
+  <h2>Student Registration</h2>
+  <p class="form-sub">Create your free student account</p>
+
+  <div class="input-box">
+    <input type="text" id="regName" placeholder="Full Name" required>
+  </div>
+
+  <div class="input-box">
+    <input type="email" id="regEmail" placeholder="Email Address" required>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="regPhone" placeholder="Phone Number" required>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="regUniversity" placeholder="University / College" required>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="regCourse" placeholder="Course / Program" required>
+  </div>
+
+  <div class="input-box">
+    <input type="password" id="regPassword" placeholder="Create Password" required>
+    <span class="show-btn" onclick="togglePass('regPassword', this)">Show</span>
+  </div>
+
+  <div class="input-box">
+    <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+    <span class="show-btn" onclick="togglePass('regConfirm', this)">Show</span>
+  </div>
+
+  <button type="submit" class="register-btn">Create Account</button>
+
+  <p class="bottom-text" style="text-align:center;margin-top:20px;font-size:14px;color:#666;">
+    Already registered? <a href="student-login.html" style="color:#4f46e5;font-weight:700;">Login</a>
+  </p>
+
+  <p style="text-align:center;margin-top:8px;font-size:14px;">
+    <a href="index.html" style="color:#4f46e5;font-weight:700;">← Back to Home</a>
+  </p>
+
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="student-register.js"></script>
+</body>
+</html>

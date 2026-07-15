@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttachLink – Find Attachments & Jobs in Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- PAGE LOADER -->
+<div id="pageLoader">
+  <div class="loader-bar" id="loaderBar"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="logo">Attach<span>Link</span></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="#categories" data-section="categories">Attachments</a>
+    <a href="#jobs" data-section="jobs">Jobs</a>
+    <a href="#how" data-section="how">How It Works</a>
+    <a href="#footer">About</a>
+  </div>
+  <div class="nav-buttons">
+    <a href="student-login.html"><button class="login">Student</button></a>
+    <a href="company-login.html"><button class="signup">Company</button></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-text reveal">
+    <div class="hero-badge"> Kenya's #1 Attachment Platform</div>
+    <h1>Find Attachments &amp; Jobs That <span class="gradient-text">Shape Your Future</span></h1>
+    <p>Connect with top companies across Kenya for internships, attachments, industrial training and entry-level jobs.</p>
+    <div class="hero-buttons">
+      <a href="student-login.html"><button class="student-btn">I'm a Student <span>→</span></button></a>
+      <a href="company-login.html"><button class="company-btn">I'm a Company <span>→</span></button></a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>5,000+</strong><span>Students</span></div>
+      <div><strong>800+</strong><span>Companies</span></div>
+      <div><strong>12,000+</strong><span>Opportunities</span></div>
+    </div>
+  </div>
+  <div class="hero-3d reveal-right">
+    <div class="cube-wrapper">
+      <div class="floating-card fc1">💼 Software Intern<br><small>Google Kenya</small></div>
+      <div class="floating-card fc2">📊 Data Analyst<br><small>Safaricom</small></div>
+      <div class="floating-card fc3">🏦 Finance Intern<br><small>KCB Bank</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED COMPANIES -->
+<section class="companies-bar">
+  <p class="companies-label">Trusted by top companies across Kenya</p>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/safaricom.co.ke" alt="Safaricom" onerror="this.src='https://ui-avatars.com/api/?name=Safaricom&background=00a651&color=fff&size=48&bold=true&rounded=true'">
+        <span>Safaricom</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kcbgroup.com" alt="KCB Bank" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=48&bold=true&rounded=true'">
+        <span>KCB Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/equitybankgroup.com" alt="Equity Bank" onerror="this.src='https://ui-avatars.com/api/?name=Equity&background=d62027&color=fff&size=48&bold=true&rounded=true'">
+        <span>Equity Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/airtel.in" alt="Airtel" onerror="this.src='https://ui-avatars.com/api/?name=Airtel&background=e40000&color=fff&size=48&bold=true&rounded=true'">
+        <span>Airtel Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/google.com" alt="Google" onerror="this.src='https://ui-avatars.com/api/?name=Google&background=4285f4&color=fff&size=48&bold=true&rounded=true'">
+        <span>Google Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/deloitte.com" alt="Deloitte" onerror="this.src='https://ui-avatars.com/api/?name=Deloitte&background=86bc25&color=fff&size=48&bold=true&rounded=true'">
+        <span>Deloitte</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/pwc.com" alt="PwC" onerror="this.src='https://ui-avatars.com/api/?name=PwC&background=e0301e&color=fff&size=48&bold=true&rounded=true'">
+        <span>PwC Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kplc.co.ke" alt="KPLC" onerror="this.src='https://ui-avatars.com/api/?name=KPLC&background=003087&color=fff&size=48&bold=true&rounded=true'">
+        <span>Kenya Power</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/nationmedia.com" alt="Nation Media" onerror="this.src='https://ui-avatars.com/api/?name=NMG&background=c8102e&color=fff&size=48&bold=true&rounded=true'">
+        <span>Nation Media</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/co-opbank.co.ke" alt="Co-op Bank" onerror="this.src='https://ui-avatars.com/api/?name=Coop&background=005baa&color=fff&size=48&bold=true&rounded=true'">
+        <span>Co-op Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/microsoft.com" alt="Microsoft" onerror="this.src='https://ui-avatars.com/api/?name=Microsoft&background=00a4ef&color=fff&size=48&bold=true&rounded=true'">
+        <span>Microsoft</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/ibm.com" alt="IBM" onerror="this.src='https://ui-avatars.com/api/?name=IBM&background=1f70c1&color=fff&size=48&bold=true&rounded=true'">
+        <span>IBM Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kpmg.com" alt="KPMG" onerror="this.src='https://ui-avatars.com/api/?name=KPMG&background=00338d&color=fff&size=48&bold=true&rounded=true'">
+        <span>KPMG Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/unilever.com" alt="Unilever" onerror="this.src='https://ui-avatars.com/api/?name=Unilever&background=1f36c7&color=fff&size=48&bold=true&rounded=true'">
+        <span>Unilever Kenya</span>
+      </div>
+
+      <!-- DUPLICATE SET FOR SEAMLESS LOOP -->
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/safaricom.co.ke" alt="Safaricom" onerror="this.src='https://ui-avatars.com/api/?name=Safaricom&background=00a651&color=fff&size=48&bold=true&rounded=true'">
+        <span>Safaricom</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kcbgroup.com" alt="KCB Bank" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=48&bold=true&rounded=true'">
+        <span>KCB Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/equitybankgroup.com" alt="Equity Bank" onerror="this.src='https://ui-avatars.com/api/?name=Equity&background=d62027&color=fff&size=48&bold=true&rounded=true'">
+        <span>Equity Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/airtel.in" alt="Airtel" onerror="this.src='https://ui-avatars.com/api/?name=Airtel&background=e40000&color=fff&size=48&bold=true&rounded=true'">
+        <span>Airtel Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/google.com" alt="Google" onerror="this.src='https://ui-avatars.com/api/?name=Google&background=4285f4&color=fff&size=48&bold=true&rounded=true'">
+        <span>Google Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/deloitte.com" alt="Deloitte" onerror="this.src='https://ui-avatars.com/api/?name=Deloitte&background=86bc25&color=fff&size=48&bold=true&rounded=true'">
+        <span>Deloitte</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/pwc.com" alt="PwC" onerror="this.src='https://ui-avatars.com/api/?name=PwC&background=e0301e&color=fff&size=48&bold=true&rounded=true'">
+        <span>PwC Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kplc.co.ke" alt="KPLC" onerror="this.src='https://ui-avatars.com/api/?name=KPLC&background=003087&color=fff&size=48&bold=true&rounded=true'">
+        <span>Kenya Power</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/nationmedia.com" alt="Nation Media" onerror="this.src='https://ui-avatars.com/api/?name=NMG&background=c8102e&color=fff&size=48&bold=true&rounded=true'">
+        <span>Nation Media</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/co-opbank.co.ke" alt="Co-op Bank" onerror="this.src='https://ui-avatars.com/api/?name=Coop&background=005baa&color=fff&size=48&bold=true&rounded=true'">
+        <span>Co-op Bank</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/microsoft.com" alt="Microsoft" onerror="this.src='https://ui-avatars.com/api/?name=Microsoft&background=00a4ef&color=fff&size=48&bold=true&rounded=true'">
+        <span>Microsoft</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/ibm.com" alt="IBM" onerror="this.src='https://ui-avatars.com/api/?name=IBM&background=1f70c1&color=fff&size=48&bold=true&rounded=true'">
+        <span>IBM Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/kpmg.com" alt="KPMG" onerror="this.src='https://ui-avatars.com/api/?name=KPMG&background=00338d&color=fff&size=48&bold=true&rounded=true'">
+        <span>KPMG Kenya</span>
+      </div>
+
+      <div class="company-logo-item">
+        <img src="https://logo.clearbit.com/unilever.com" alt="Unilever" onerror="this.src='https://ui-avatars.com/api/?name=Unilever&background=1f36c7&color=fff&size=48&bold=true&rounded=true'">
+        <span>Unilever Kenya</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-box reveal">
+  <div class="search-row">
+    <input type="text" id="keywordInput" placeholder="🔍 Search job title, skill or keyword...">
+    <select id="countySelect">
+      <option value="">📍 Select County</option>
+      <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option>
+      <option>Nakuru</option><option>Eldoret</option><option>Meru</option>
+      <option>Nyeri</option><option>Machakos</option><option>Kiambu</option>
+      <option>Kwale</option><option>Kilifi</option><option>Tana River</option>
+      <option>Lamu</option><option>Taita Taveta</option><option>Garissa</option>
+      <option>Wajir</option><option>Mandera</option><option>Marsabit</option>
+      <option>Isiolo</option><option>Tharaka Nithi</option><option>Embu</option>
+      <option>Kitui</option><option>Makueni</option><option>Nyandarua</option>
+      <option>Kirinyaga</option><option>Murang'a</option><option>Turkana</option>
+      <option>West Pokot</option><option>Samburu</option><option>Trans Nzoia</option>
+      <option>Uasin Gishu</option><option>Elgeyo Marakwet</option><option>Nandi</option>
+      <option>Baringo</option><option>Laikipia</option><option>Narok</option>
+      <option>Kajiado</option><option>Kericho</option><option>Bomet</option>
+      <option>Kakamega</option><option>Vihiga</option><option>Bungoma</option>
+      <option>Busia</option><option>Siaya</option><option>Homa Bay</option>
+      <option>Migori</option><option>Kisii</option><option>Nyamira</option>
+    </select>
+    <button class="search-btn" onclick="searchJobs()">Search Jobs</button>
+  </div>
+  <div id="loading" class="loading">⏳ Searching jobs...</div>
+  <div id="results" class="results"></div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section reveal">
+  <div class="stat-item">
+    <div class="stat-num" data-target="5000">0</div>
+    <p>Students Registered</p>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="800">0</div>
+    <p>Partner Companies</p>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="12000">0</div>
+    <p>Opportunities Posted</p>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="47">0</div>
+    <p>Counties Covered</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <h2 class="section-title reveal">How It Works</h2>
+  <div class="steps">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📝</div>
+      <h3>Create Your Profile</h3>
+      <p>Sign up as a student and build your professional profile with your skills and qualifications.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <h3>Search Opportunities</h3>
+      <p>Browse thousands of attachments and jobs filtered by county, category and industry.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚀</div>
+      <h3>Apply &amp; Get Hired</h3>
+      <p>Submit your application directly and get connected with your dream company.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <h2 class="section-title reveal">Popular Categories</h2>
+  <p class="section-subtitle reveal">Click any category to browse attachment opportunities</p>
+  <div class="categories">
+    <div class="card reveal tilt-card" onclick="openCategory('it')">
+      <div class="card-icon">💻</div>
+      <h3>IT &amp; Software</h3>
+      <p>320+ Opportunities</p>
+    </div>
+    <div class="card reveal tilt-card" onclick="openCategory('engineering')">
+      <div class="card-icon">⚙️</div>
+      <h3>Engineering</h3>
+      <p>250+ Opportunities</p>
+    </div>
+    <div class="card reveal tilt-card" onclick="openCategory('finance')">
+      <div class="card-icon">📈</div>
+      <h3>Finance</h3>
+      <p>180+ Opportunities</p>
+    </div>
+    <div class="card reveal tilt-card" onclick="openCategory('education')">
+      <div class="card-icon">🎓</div>
+      <h3>Education</h3>
+      <p>150+ Opportunities</p>
+    </div>
+    <div class="card reveal tilt-card" onclick="openCategory('healthcare')">
+      <div class="card-icon">🏥</div>
+      <h3>Healthcare</h3>
+      <p>120+ Opportunities</p>
+    </div>
+    <div class="card reveal tilt-card" onclick="openCategory('marketing')">
+      <div class="card-icon">📣</div>
+      <h3>Marketing</h3>
+      <p>95+ Opportunities</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="section" id="jobs">
+  <h2 class="section-title reveal">Recommended Jobs</h2>
+  <div class="jobs">
+
+    <div class="job-card reveal tilt-card">
+      <div class="job-badge">🟢 Open</div>
+      <div class="job-company-logo">
+        <img src="https://logo.clearbit.com/google.com" alt="Google" onerror="this.src='https://ui-avatars.com/api/?name=Google&background=4285f4&color=fff&size=48&bold=true&rounded=true'">
+        <span>Google Kenya</span>
+      </div>
+      <h3>Software Intern</h3>
+      <p>Google Kenya Limited – Nairobi Branch</p>
+      <div class="job-tags"><span>Internship</span><span>Nairobi</span></div>
+      <button class="apply-btn" onclick="openApplication('Software Intern','Google Kenya Limited – Nairobi Branch')">Apply Now →</button>
+    </div>
+
+    <div class="job-card reveal tilt-card">
+      <div class="job-badge">🟢 Open</div>
+      <div class="job-company-logo">
+        <img src="https://logo.clearbit.com/kcbgroup.com" alt="KCB" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=48&bold=true&rounded=true'">
+        <span>KCB Bank</span>
+      </div>
+      <h3>Finance Intern</h3>
+      <p>Kenya Commercial Bank (KCB) – Nairobi Branch</p>
+      <div class="job-tags"><span>Internship</span><span>Nairobi</span></div>
+      <button class="apply-btn" onclick="openApplication('Finance Intern','Kenya Commercial Bank (KCB) – Nairobi Main Branch')">Apply Now →</button>
+    </div>
+
+    <div class="job-card reveal tilt-card">
+      <div class="job-badge">🟢 Open</div>
+      <div class="job-company-logo">
+        <img src="https://logo.clearbit.com/safaricom.co.ke" alt="Safaricom" onerror="this.src='https://ui-avatars.com/api/?name=Safaricom&background=00a651&color=fff&size=48&bold=true&rounded=true'">
+        <span>Safaricom</span>
+      </div>
+      <h3>Data Analyst</h3>
+      <p>Safaricom Telecommunications – Nairobi HQ</p>
+      <div class="job-tags"><span>Attachment</span><span>Nairobi</span></div>
+      <button class="apply-btn" onclick="openApplication('Data Analyst','Safaricom Telecommunications – Nairobi HQ')">Apply Now →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <h2 class="section-title reveal">What Students Say</h2>
+  <p class="section-subtitle reveal">Real experiences from students who found opportunities through AttachLink</p>
+  <div class="testimonials">
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"AttachLink helped me land my dream internship at Safaricom within 2 weeks of signing up. The platform is easy to use and the job listings are always updated."</p>
+      <div class="testi-author">
+        <img src="https://i.pravatar.cc/50?img=11" alt="Student">
+        <div>
+          <strong>Brian Otieno</strong>
+          <span>IT Student – University of Nairobi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"I had been searching for an attachment for months. After joining AttachLink I got placed at KCB Bank in just 10 days. Truly a game changer for Kenyan students."</p>
+      <div class="testi-author">
+        <img src="https://i.pravatar.cc/50?img=5" alt="Student">
+        <div>
+          <strong>Aisha Mohamed</strong>
+          <span>Finance Student – Strathmore University</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"The search feature is amazing. I filtered by county and found engineering attachment opportunities near my home in Nakuru. Highly recommended!"</p>
+      <div class="testi-author">
+        <img src="https://i.pravatar.cc/50?img=15" alt="Student">
+        <div>
+          <strong>James Kamau</strong>
+          <span>Civil Engineering – JKUAT</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section reveal">
+  <div class="newsletter-content">
+    <div class="newsletter-text">
+      <h2>Get Job Alerts Straight to Your Inbox</h2>
+      <p>Subscribe and be the first to know when new opportunities are posted in your county.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe →</button>
+    </form>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner reveal">
+  <div class="cta-content">
+    <h2>Are you a company looking for top talent?</h2>
+    <p>Post your attachment and internship openings to thousands of qualified students across Kenya.</p>
+    <a href="company-login.html"><button class="cta-btn">Post a Job Today →</button></a>
+  </div>
+</section>
+
+<!-- CATEGORY MODAL -->
+<div id="categoryModal" class="cat-modal">
+  <div class="cat-modal-box">
+    <div class="cat-modal-header">
+      <h3 id="catModalTitle">IT &amp; Software Attachments</h3>
+      <span class="cat-modal-close" onclick="closeCategory()">✕</span>
+    </div>
+    <div class="cat-modal-body" id="catModalBody"></div>
+  </div>
+</div>
+
+<!-- LOGIN GATE MODAL -->
+<div id="loginGate" class="login-gate">
+  <div class="login-gate-box">
+    <div class="login-gate-icon">🔐</div>
+    <h3>Login Required</h3>
+    <p>You need to be logged in to apply for this position. Please login or create a free account to continue.</p>
+    <div class="login-gate-btns">
+      <a href="student-login.html"><button class="gate-student-btn">🎓 Student Login</button></a>
+      <a href="company-login.html"><button class="gate-company-btn">🏢 Company Login</button></a>
+    </div>
+    <span class="login-gate-cancel" onclick="closeLoginGate()">✕ Cancel</span>
+  </div>
+</div>
+
+<!-- APPLICATION POPUP -->
+<div id="applicationPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeApplication()">&times;</span>
+    <div class="popup-icon">📋</div>
+    <h2 id="jobTitle"></h2>
+    <p id="companyName"></p>
+    <form onsubmit="submitApplication(event)">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <label class="file-label">
+        📎 Upload CV / Resume
+        <input type="file" accept=".pdf,.doc,.docx">
+      </label>
+      <button type="submit" class="submit-app-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Attach<span>Link</span></div>
+      <p>Kenya's modern platform connecting students with top companies for attachments, internships and jobs.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#jobs">Jobs</a>
+      <a href="student-login.html">Student Login</a>
+      <a href="company-login.html">Company Login</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📧 fazuldemadra@gmail.com</p>
+      <p>📞 +254 726026871</p>
+      <p>📍 Nairobi, Kenya</p>
+    </div>
+  </div>
+  <div class="social-icons">
+    <a href="#" title="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"></a>
+    <a href="#" title="Twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a>
+    <a href="#" title="Facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png"></a>
+    <a href="#" title="LinkedIn"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"></a>
+  </div>
+  <p class="footer-copy">© 2026 AttachLink. All rights reserved.</p>
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()" title="Back to top">↑</button>
+
+<!-- LIVE CHAT BUBBLE -->
+<div class="chat-bubble" onclick="toggleChat()" title="Live Support">💬
+  <span class="chat-dot"></span>
+</div>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>🤖 AttachLink Support</span>
+    <span onclick="toggleChat()" style="cursor:pointer;">✕</span>
+  </div>
+  <div class="chat-body">
+    <div class="chat-msg bot">Hi there! 👋 How can I help you today?</div>
+    <div class="chat-msg bot">You can ask me about:
+      <br>• Finding attachments
+      <br>• How to register
+      <br>• Posting jobs</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="sendChat(event)">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

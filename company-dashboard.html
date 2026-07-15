@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Dashboard - AttachLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="company-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Attach<span>Link</span></div>
+    <ul>
+      <li><a href="#" class="active" onclick="showCompanySection('overview',this)">Overview</a></li>
+      <li><a href="#" onclick="showCompanySection('postJob',this)">Post a Job</a></li>
+      <li><a href="#" onclick="showCompanySection('jobPosts',this)">My Job Posts</a></li>
+      <li><a href="#" onclick="showCompanySection('applications',this)">Applications</a></li>
+      <li><a href="#" onclick="showCompanySection('shortlisted',this)">Shortlisted</a></li>
+      <li><a href="#" onclick="showCompanySection('messages',this)">Messages</a></li>
+      <li><a href="#" onclick="showCompanySection('profile',this)">Company Profile</a></li>
+      <li><a href="#" onclick="showCompanySection('settings',this)">Settings</a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="index.html" onclick="logout()">Logout</a></div>
+  </div>
+
+  <div class="main-content">
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">Menu</button>
+        <div>
+          <h1 id="companyGreeting">Good morning</h1>
+          <p id="companyDate" class="company-date"></p>
+        </div>
+      </div>
+      <div class="dash-header-right">
+        <button class="company-quick-btn" onclick="showCompanySection('postJob',null)">Post Job</button>
+        <div class="notif-bell" onclick="toggleCompanyNotif()">
+          Alerts
+          <span class="notif-count">4</span>
+          <div class="notif-dropdown" id="companyNotifDropdown">
+            <div class="notif-item unread"><strong>8 new applications</strong> received for Software Intern.</div>
+            <div class="notif-item unread"><strong>Mary Wanjiku</strong> accepted an interview invite.</div>
+            <div class="notif-item unread">Your Data Analyst post is trending this week.</div>
+            <div class="notif-item">Profile views increased by 18%.</div>
+          </div>
+        </div>
+        <div class="dash-avatar-wrap" onclick="toggleCompanyProfileMenu()">
+          <img src="https://ui-avatars.com/api/?name=AL&background=4f46e5&color=fff&size=100&bold=true&rounded=true" class="dash-avatar" id="companyAvatar" alt="Company">
+          <span class="avatar-online"></span>
+          <div class="profile-dropdown" id="companyProfileDropdown">
+            <div class="profile-dropdown-header">
+              <img src="https://ui-avatars.com/api/?name=AL&background=4f46e5&color=fff&size=100&bold=true&rounded=true" class="profile-dd-avatar" id="companyDdAvatar" alt="Company">
+              <div>
+                <div class="profile-dd-name" id="companyDdName">Company Name</div>
+                <div class="profile-dd-email" id="companyDdEmail">company@email.com</div>
+              </div>
+            </div>
+            <a href="#" class="profile-dropdown-item" onclick="showCompanySection('profile',null);toggleCompanyProfileMenu();return false;">Company Profile</a>
+            <a href="#" class="profile-dropdown-item" onclick="showCompanySection('jobPosts',null);toggleCompanyProfileMenu();return false;">My Job Posts</a>
+            <a href="#" class="profile-dropdown-item" onclick="showCompanySection('settings',null);toggleCompanyProfileMenu();return false;">Settings</a>
+            <div class="profile-dropdown-divider"></div>
+            <a href="index.html" class="profile-dropdown-item logout-item" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="company-section-overview">
+      <div class="dash-stats">
+        <div class="dash-stat-card" style="--accent:#4f46e5;"><div class="dash-stat-icon">JP</div><div><div class="dash-stat-num counter" data-target="5">0</div><div class="dash-stat-label">Active Job Posts</div></div></div>
+        <div class="dash-stat-card" style="--accent:#16a34a;"><div class="dash-stat-icon">AP</div><div><div class="dash-stat-num counter" data-target="45">0</div><div class="dash-stat-label">Total Applications</div></div></div>
+        <div class="dash-stat-card" style="--accent:#f59e0b;"><div class="dash-stat-icon">SL</div><div><div class="dash-stat-num counter" data-target="12">0</div><div class="dash-stat-label">Shortlisted</div></div></div>
+        <div class="dash-stat-card" style="--accent:#2563eb;"><div class="dash-stat-icon">PV</div><div><div class="dash-stat-num counter" data-target="128">0</div><div class="dash-stat-label">Profile Views</div></div></div>
+      </div>
+
+      <div class="completion-banner">
+        <div class="completion-info"><span>Keep your company profile complete so students trust your opportunities.</span><strong>85% Complete</strong></div>
+        <div class="completion-bar-bg"><div class="completion-bar" style="width:85%"></div></div>
+      </div>
+
+      <div class="dash-two-col company-overview-grid">
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Recent Applications</h3><a href="#" onclick="showCompanySection('applications',null)">View all -></a></div>
+          <table class="dash-table"><thead><tr><th>Applicant</th><th>Position</th><th>Date</th><th>Status</th></tr></thead><tbody id="overviewApplications"></tbody></table>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Hiring Pipeline</h3><a href="#" onclick="showCompanySection('shortlisted',null)">Shortlist -></a></div>
+          <div class="pipeline-list">
+            <div class="pipeline-item"><span>Applied</span><strong>45</strong><div><b style="width:100%"></b></div></div>
+            <div class="pipeline-item"><span>Reviewed</span><strong>28</strong><div><b style="width:62%"></b></div></div>
+            <div class="pipeline-item"><span>Shortlisted</span><strong>12</strong><div><b style="width:28%"></b></div></div>
+            <div class="pipeline-item"><span>Interviewed</span><strong>6</strong><div><b style="width:14%"></b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card" style="margin-top:25px;">
+        <div class="dash-card-header"><h3>Active Job Posts</h3><a href="#" onclick="showCompanySection('jobPosts',null)">Manage posts -></a></div>
+        <div class="dash-jobs-grid" id="overviewJobs"></div>
+      </div>
+    </div>
+
+    <div id="company-section-postJob" style="display:none;">
+      <h2 class="section-dash-title">Post a Job</h2>
+      <div class="dash-card">
+        <form class="company-form" onsubmit="submitCompanyJob(event)">
+          <div class="form-grid">
+            <div class="input-box"><input type="text" id="jobTitle" placeholder="Job title" required></div>
+            <div class="input-box"><select id="jobType" required><option value="">Opportunity type</option><option>Attachment</option><option>Internship</option><option>Graduate Trainee</option><option>Part-time</option></select></div>
+            <div class="input-box"><input type="text" id="jobLocation" placeholder="Location" required></div>
+            <div class="input-box"><input type="text" id="jobDepartment" placeholder="Department" required></div>
+            <div class="input-box"><input type="date" id="jobDeadline" required></div>
+            <div class="input-box"><input type="number" id="jobSlots" placeholder="Available slots" min="1" required></div>
+          </div>
+          <textarea id="jobDescription" placeholder="Describe responsibilities, requirements, and documents students should attach..." required></textarea>
+          <button type="submit" class="submit-app-btn">Publish Opportunity</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="company-section-jobPosts" style="display:none;"><h2 class="section-dash-title">My Job Posts</h2><div class="dash-jobs-grid" id="companyJobPosts"></div></div>
+
+    <div id="company-section-applications" style="display:none;">
+      <h2 class="section-dash-title">Applications</h2>
+      <div class="dash-card">
+        <div class="company-toolbar"><input type="text" id="applicationSearch" placeholder="Search applicant or position..." oninput="renderCompanyApplications()"><select id="applicationFilter" onchange="renderCompanyApplications()"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Reviewed">Reviewed</option><option value="Shortlisted">Shortlisted</option><option value="Rejected">Rejected</option></select></div>
+        <table class="dash-table"><thead><tr><th>Applicant</th><th>Position</th><th>School</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="companyApplications"></tbody></table>
+      </div>
+    </div>
+
+    <div id="company-section-shortlisted" style="display:none;"><h2 class="section-dash-title">Shortlisted Candidates</h2><div class="dash-card"><table class="dash-table"><thead><tr><th>Candidate</th><th>Position</th><th>Interview</th><th>Contact</th><th>Status</th></tr></thead><tbody id="shortlistedCandidates"></tbody></table></div></div>
+
+    <div id="company-section-messages" style="display:none;">
+      <h2 class="section-dash-title">Messages</h2>
+      <div class="dash-card">
+        <div class="messages-layout">
+          <aside class="messages-sidebar-panel"><div class="messages-toolbar"><input type="text" id="companyMessageSearch" placeholder="Search candidates..." oninput="filterCompanyMessages()"></div><div class="messages-container" id="companyMessageThreadList"></div></aside>
+          <section class="message-chat-panel">
+            <div class="message-panel-header"><div class="message-panel-company"><img id="activeCandidateAvatar" src="" alt="Candidate"><div><h3 id="activeCandidateName">Select a message</h3><p id="activeCandidateRole">Conversation</p></div></div><span id="activeCandidateStatus" class="message-status-pill">Inbox</span></div>
+            <div class="message-body" id="companyMessageBody"></div>
+            <form class="message-compose" onsubmit="sendCompanyMessage(event)"><textarea id="companyMessageInput" placeholder="Type your reply..." rows="2"></textarea><button type="submit">Send</button></form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="company-section-profile" style="display:none;">
+      <h2 class="section-dash-title">Company Profile</h2>
+      <div class="dash-card company-profile-card"><div class="profile-snap-avatar-wrap"><img src="https://ui-avatars.com/api/?name=AL&background=4f46e5&color=fff&size=100&bold=true&rounded=true" class="profile-snap-avatar" id="profileCompanyAvatar" alt="Company"><label class="snap-upload-btn" for="companyLogoUpload">+</label><input type="file" id="companyLogoUpload" accept="image/*" onchange="previewCompanyAvatar(event)"></div><h3 id="profileCompanyName">Company Name</h3><p id="profileCompanyMeta">Industry - Location</p></div>
+      <div class="dash-two-col">
+        <div class="dash-card"><h3 class="profile-section-title">Basic Information</h3><div class="profile-form"><div class="input-box"><input type="text" id="cName" placeholder="Company name"></div><div class="input-box"><input type="email" id="cEmail" placeholder="Company email"></div><div class="input-box"><input type="text" id="cPhone" placeholder="Phone number"></div><div class="input-box"><input type="text" id="cIndustry" placeholder="Industry"></div><div class="input-box"><input type="text" id="cLocation" placeholder="Location"></div></div></div>
+        <div class="dash-card"><h3 class="profile-section-title">Online Presence</h3><div class="profile-form"><div class="input-box"><input type="url" id="cWebsite" placeholder="Website URL"></div><div class="input-box"><input type="url" id="cLinkedIn" placeholder="LinkedIn URL"></div><div class="input-box"><input type="text" id="cSize" placeholder="Company size"></div><div class="input-box"><input type="text" id="cContactPerson" placeholder="Contact person"></div></div></div>
+      </div>
+      <div class="dash-card" style="margin-top:20px;"><h3 class="profile-section-title">About Company</h3><textarea id="cAbout" placeholder="Tell students about your company, culture, and attachment program..."></textarea></div>
+      <button onclick="saveCompanyProfile()" class="company-save-btn">Save Company Profile</button>
+    </div>
+
+    <div id="company-section-settings" style="display:none;">
+      <h2 class="section-dash-title">Settings</h2>
+      <div class="dash-card" style="margin-bottom:20px;"><h3 class="profile-section-title">Notifications</h3><div class="settings-option"><div><strong>Application Alerts</strong><p>Notify me when students apply.</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div><div class="settings-option"><div><strong>Message Alerts</strong><p>Notify me when candidates reply.</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div><div class="settings-option"><div><strong>Weekly Hiring Digest</strong><p>Receive weekly performance summaries.</p></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div></div>
+      <div class="dash-card"><h3 class="profile-section-title">Privacy</h3><div class="settings-option"><div><strong>Public Company Profile</strong><p>Allow students to discover this company.</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div><div class="settings-option"><div><strong>Show Direct Contact</strong><p>Display company phone and email to applicants.</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="companyToast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="company-dashboard.js"></script>
+</body>
+</html>

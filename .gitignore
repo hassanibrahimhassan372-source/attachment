@@ -1,0 +1,16 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+
+# Dependency and deployment output directories
+node_modules/
+.vercel/
+dist/
+build/

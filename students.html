@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard – AttachLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="student-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Attach<span>Link</span></div>
+
+    <ul>
+      <li><a href="#" class="active" onclick="showSection('overview',this)">🏠 &nbsp;Overview</a></li>
+      <li><a href="#" onclick="showSection('applications',this)">📋 &nbsp;My Applications</a></li>
+      <li><a href="#" onclick="showSection('findAttachments',this)">🔍 &nbsp;Find Attachments</a></li>
+      <li><a href="#" onclick="showSection('jobs',this)">💼 &nbsp;Browse Jobs</a></li>
+      <li><a href="#" onclick="showSection('saved',this)">🔖 &nbsp;Saved Jobs</a></li>
+      <li><a href="#" onclick="showSection('messages',this)">💬 &nbsp;Messages</a></li>
+      <li><a href="#" onclick="showSection('cvResume',this)">📄 &nbsp;My CV & Resume</a></li>
+      <li><a href="#" onclick="showSection('profile',this)">👤 &nbsp;My Profile</a></li>
+      <li><a href="#" onclick="showSection('settings',this)">⚙️ &nbsp;Settings</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="index.html" onclick="logout()">🚪 &nbsp;Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- TOP HEADER -->
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 id="dashGreeting">Good morning</h1>
+          <p id="dashDate" style="color:#888;font-size:13px;margin-top:2px;"></p>
+        </div>
+      </div>
+      <div class="dash-header-right">
+        <div class="notif-bell" onclick="toggleNotif()">
+          🔔
+          <span class="notif-count">3</span>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-item unread">📨 Your application to <strong>Google Kenya</strong> was reviewed</div>
+            <div class="notif-item unread">✅ New job match: <strong>Data Analyst – Safaricom</strong></div>
+            <div class="notif-item unread">🎉 Profile is <strong>80% complete</strong> – add your skills</div>
+          </div>
+        </div>
+        <div class="dash-avatar-wrap" onclick="toggleProfileMenu()">
+          <img src="https://i.pravatar.cc/100?img=12" class="dash-avatar" id="dashAvatar" alt="Profile">
+          <span class="avatar-online"></span>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-dropdown-header">
+              <img src="https://i.pravatar.cc/100?img=12" class="profile-dd-avatar" id="profileDdAvatar" alt="Profile">
+              <div>
+                <div class="profile-dd-name" id="profileDdName">Student Name</div>
+                <div class="profile-dd-email" id="profileDdEmail">student@email.com</div>
+              </div>
+            </div>
+            <div class="profile-dropdown-divider"></div>
+            <a href="#" class="profile-dropdown-item" onclick="showSection('profile',null);toggleProfileMenu();return false;">👤 View Profile</a>
+            <a href="#" class="profile-dropdown-item" onclick="showSection('cvResume',null);toggleProfileMenu();return false;">📄 My CV & Resume</a>
+            <a href="#" class="profile-dropdown-item" onclick="showSection('settings',null);toggleProfileMenu();return false;">⚙️ Settings</a>
+            <div class="profile-dropdown-divider"></div>
+            <a href="index.html" class="profile-dropdown-item logout-item" onclick="logout()">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= OVERVIEW SECTION ======= -->
+    <div id="section-overview">
+
+      <!-- STAT CARDS -->
+      <div class="dash-stats">
+        <div class="dash-stat-card" style="--accent:#4f46e5;">
+          <div class="dash-stat-icon" style="background:rgba(79,70,229,0.1);">📋</div>
+          <div>
+            <div class="dash-stat-num counter" data-target="12">0</div>
+            <div class="dash-stat-label">Applications Sent</div>
+          </div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#16a34a;">
+          <div class="dash-stat-icon" style="background:rgba(22,163,74,0.1);">✅</div>
+          <div>
+            <div class="dash-stat-num counter" data-target="4">0</div>
+            <div class="dash-stat-label">Interviews</div>
+          </div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#f59e0b;">
+          <div class="dash-stat-icon" style="background:rgba(245,158,11,0.1);">🔖</div>
+          <div>
+            <div class="dash-stat-num counter" data-target="8">0</div>
+            <div class="dash-stat-label">Saved Jobs</div>
+          </div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#2563eb;">
+          <div class="dash-stat-icon" style="background:rgba(37,99,235,0.1);">👁️</div>
+          <div>
+            <div class="dash-stat-num counter" data-target="37">0</div>
+            <div class="dash-stat-label">Profile Views</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE COMPLETION BANNER -->
+      <div class="completion-banner">
+        <div class="completion-info">
+          <span>🚀 Complete your profile to get more opportunities!</span>
+          <strong>80% Complete</strong>
+        </div>
+        <div class="completion-bar-bg">
+          <div class="completion-bar" style="width:80%"></div>
+        </div>
+      </div>
+
+      <!-- RECENT APPLICATIONS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>Recent Applications</h3>
+          <a href="#" onclick="showSection('applications',null)">View all →</a>
+        </div>
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Position</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="table-company">
+                  <img src="https://logo.clearbit.com/google.com" onerror="this.src='https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=32&bold=true&rounded=true'" alt="Google">
+                  Google Kenya
+                </div>
+              </td>
+              <td>Software Intern</td>
+              <td>Internship</td>
+              <td>Jan 10, 2026</td>
+              <td><span class="status-badge reviewed">Reviewed</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="table-company">
+                  <img src="https://logo.clearbit.com/safaricom.co.ke" onerror="this.src='https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=32&bold=true&rounded=true'" alt="Safaricom">
+                  Safaricom
+                </div>
+              </td>
+              <td>Data Analyst</td>
+              <td>Attachment</td>
+              <td>Jan 12, 2026</td>
+              <td><span class="status-badge pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="table-company">
+                  <img src="https://logo.clearbit.com/kcbgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=32&bold=true&rounded=true'" alt="KCB">
+                  KCB Bank
+                </div>
+              </td>
+              <td>Finance Intern</td>
+              <td>Internship</td>
+              <td>Jan 14, 2026</td>
+              <td><span class="status-badge shortlisted">Shortlisted</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="table-company">
+                  <img src="https://logo.clearbit.com/deloitte.com" onerror="this.src='https://ui-avatars.com/api/?name=DL&background=86bc25&color=fff&size=32&bold=true&rounded=true'" alt="Deloitte">
+                  Deloitte Kenya
+                </div>
+              </td>
+              <td>Accountant Intern</td>
+              <td>Attachment</td>
+              <td>Jan 8, 2026</td>
+              <td><span class="status-badge rejected">Not Selected</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="table-company">
+                  <img src="https://logo.clearbit.com/airtel.in" onerror="this.src='https://ui-avatars.com/api/?name=AT&background=e40000&color=fff&size=32&bold=true&rounded=true'" alt="Airtel">
+                  Airtel Kenya
+                </div>
+              </td>
+              <td>Network Intern</td>
+              <td>Internship</td>
+              <td>Jan 5, 2026</td>
+              <td><span class="status-badge pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RECOMMENDED JOBS -->
+      <div class="dash-card" style="margin-top:25px;">
+        <div class="dash-card-header">
+          <h3>Recommended For You</h3>
+          <a href="#" onclick="showSection('jobs',null)">See all →</a>
+        </div>
+        <div class="dash-jobs-grid">
+
+          <div class="dash-job-card">
+            <div class="dash-job-top">
+              <img src="https://logo.clearbit.com/google.com" onerror="this.src='https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=40&bold=true&rounded=true'" alt="Google">
+              <span class="job-open-badge">Open</span>
+            </div>
+            <h4>Software Intern</h4>
+            <p>Google Kenya · Nairobi</p>
+            <div class="dash-job-tags"><span>Internship</span><span>IT</span></div>
+            <button class="dash-apply-btn" onclick="applyJob('Software Intern','Google Kenya')">Apply Now →</button>
+          </div>
+
+          <div class="dash-job-card">
+            <div class="dash-job-top">
+              <img src="https://logo.clearbit.com/safaricom.co.ke" onerror="this.src='https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=40&bold=true&rounded=true'" alt="Safaricom">
+              <span class="job-open-badge">Open</span>
+            </div>
+            <h4>Data Analyst</h4>
+            <p>Safaricom · Nairobi HQ</p>
+            <div class="dash-job-tags"><span>Attachment</span><span>Tech</span></div>
+            <button class="dash-apply-btn" onclick="applyJob('Data Analyst','Safaricom')">Apply Now →</button>
+          </div>
+
+          <div class="dash-job-card">
+            <div class="dash-job-top">
+              <img src="https://logo.clearbit.com/kcbgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=40&bold=true&rounded=true'" alt="KCB">
+              <span class="job-open-badge">Open</span>
+            </div>
+            <h4>Finance Intern</h4>
+            <p>KCB Bank · Nairobi</p>
+            <div class="dash-job-tags"><span>Internship</span><span>Finance</span></div>
+            <button class="dash-apply-btn" onclick="applyJob('Finance Intern','KCB Bank')">Apply Now →</button>
+          </div>
+
+          <div class="dash-job-card">
+            <div class="dash-job-top">
+              <img src="https://logo.clearbit.com/microsoft.com" onerror="this.src='https://ui-avatars.com/api/?name=MS&background=00a4ef&color=fff&size=40&bold=true&rounded=true'" alt="Microsoft">
+              <span class="job-open-badge">Open</span>
+            </div>
+            <h4>Cloud Intern</h4>
+            <p>Microsoft Kenya · Nairobi</p>
+            <div class="dash-job-tags"><span>Internship</span><span>IT</span></div>
+            <button class="dash-apply-btn" onclick="applyJob('Cloud Intern','Microsoft Kenya')">Apply Now →</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end overview -->
+
+    <!-- ======= APPLICATIONS SECTION ======= -->
+    <div id="section-applications" style="display:none;">
+      <h2 class="section-dash-title">My Applications</h2>
+      <div class="dash-card">
+        <table class="dash-table">
+          <thead>
+            <tr><th>Company</th><th>Position</th><th>Type</th><th>Date</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="table-company"><img src="https://logo.clearbit.com/google.com" onerror="this.src='https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=32&bold=true&rounded=true'" alt="Google">Google Kenya</div></td>
+              <td>Software Intern</td><td>Internship</td><td>Jan 10, 2026</td>
+              <td><span class="status-badge reviewed">Reviewed</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-company"><img src="https://logo.clearbit.com/safaricom.co.ke" onerror="this.src='https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=32&bold=true&rounded=true'" alt="Safaricom">Safaricom</div></td>
+              <td>Data Analyst</td><td>Attachment</td><td>Jan 12, 2026</td>
+              <td><span class="status-badge pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-company"><img src="https://logo.clearbit.com/kcbgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=32&bold=true&rounded=true'" alt="KCB">KCB Bank</div></td>
+              <td>Finance Intern</td><td>Internship</td><td>Jan 14, 2026</td>
+              <td><span class="status-badge shortlisted">Shortlisted</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-company"><img src="https://logo.clearbit.com/deloitte.com" onerror="this.src='https://ui-avatars.com/api/?name=DL&background=86bc25&color=fff&size=32&bold=true&rounded=true'" alt="Deloitte">Deloitte Kenya</div></td>
+              <td>Accountant Intern</td><td>Attachment</td><td>Jan 8, 2026</td>
+              <td><span class="status-badge rejected">Not Selected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-company"><img src="https://logo.clearbit.com/airtel.in" onerror="this.src='https://ui-avatars.com/api/?name=AT&background=e40000&color=fff&size=32&bold=true&rounded=true'" alt="Airtel">Airtel Kenya</div></td>
+              <td>Network Intern</td><td>Internship</td><td>Jan 5, 2026</td>
+              <td><span class="status-badge pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ======= BROWSE JOBS SECTION ======= -->
+    <div id="section-jobs" style="display:none;">
+      <h2 class="section-dash-title">Browse Jobs</h2>
+      <div class="dash-jobs-grid" style="margin-top:0;">
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/google.com" onerror="this.src='https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=40&bold=true&rounded=true'" alt="Google"><span class="job-open-badge">Open</span></div><h4>Software Intern</h4><p>Google Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Software Intern','Google Kenya')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/safaricom.co.ke" onerror="this.src='https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=40&bold=true&rounded=true'" alt="Safaricom"><span class="job-open-badge">Open</span></div><h4>Data Analyst</h4><p>Safaricom · Nairobi</p><div class="dash-job-tags"><span>Attachment</span></div><button class="dash-apply-btn" onclick="applyJob('Data Analyst','Safaricom')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/kcbgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=40&bold=true&rounded=true'" alt="KCB"><span class="job-open-badge">Open</span></div><h4>Finance Intern</h4><p>KCB Bank · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Finance Intern','KCB Bank')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/microsoft.com" onerror="this.src='https://ui-avatars.com/api/?name=MS&background=00a4ef&color=fff&size=40&bold=true&rounded=true'" alt="Microsoft"><span class="job-open-badge">Open</span></div><h4>Cloud Intern</h4><p>Microsoft Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Cloud Intern','Microsoft Kenya')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/deloitte.com" onerror="this.src='https://ui-avatars.com/api/?name=DL&background=86bc25&color=fff&size=40&bold=true&rounded=true'" alt="Deloitte"><span class="job-open-badge">Open</span></div><h4>Audit Intern</h4><p>Deloitte Kenya · Nairobi</p><div class="dash-job-tags"><span>Attachment</span></div><button class="dash-apply-btn" onclick="applyJob('Audit Intern','Deloitte Kenya')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/equitybankgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=EQ&background=d62027&color=fff&size=40&bold=true&rounded=true'" alt="Equity"><span class="job-open-badge">Open</span></div><h4>IT Support Intern</h4><p>Equity Bank · Nairobi</p><div class="dash-job-tags"><span>Attachment</span></div><button class="dash-apply-btn" onclick="applyJob('IT Support Intern','Equity Bank')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/airtel.in" onerror="this.src='https://ui-avatars.com/api/?name=AT&background=e40000&color=fff&size=40&bold=true&rounded=true'" alt="Airtel"><span class="job-open-badge">Open</span></div><h4>Network Intern</h4><p>Airtel Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Network Intern','Airtel Kenya')">Apply Now →</button></div>
+
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/kpmg.com" onerror="this.src='https://ui-avatars.com/api/?name=KP&background=00338d&color=fff&size=40&bold=true&rounded=true'" alt="KPMG"><span class="job-open-badge">Open</span></div><h4>Tax Intern</h4><p>KPMG Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Tax Intern','KPMG Kenya')">Apply Now →</button></div>
+
+      </div>
+    </div>
+
+    <!-- ======= SAVED JOBS SECTION ======= -->
+    <div id="section-saved" style="display:none;">
+      <h2 class="section-dash-title">Saved Jobs</h2>
+      <div class="dash-card">
+        <div class="empty-state">🔖<br>No saved jobs yet.<br><small>Click the bookmark icon on any job to save it.</small></div>
+      </div>
+    </div>
+
+    <!-- ======= FIND ATTACHMENTS SECTION ======= -->
+    <div id="section-findAttachments" style="display:none;">
+      <h2 class="section-dash-title">Find Attachments</h2>
+      <div class="dash-card" style="margin-bottom:20px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <input type="text" placeholder="Search by job title, company..." style="flex:1;min-width:250px;padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;font-size:14px;font-family:Inter,sans-serif;">
+          <select style="padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;font-size:14px;font-family:Inter,sans-serif;">
+            <option>All Categories</option><option>IT & Software</option><option>Engineering</option><option>Finance</option><option>Education</option><option>Healthcare</option><option>Marketing</option>
+          </select>
+          <button style="padding:12px 24px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:white;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;">Search</button>
+        </div>
+      </div>
+      <div class="dash-jobs-grid">
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/google.com" onerror="this.src='https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=40&bold=true&rounded=true'" alt="Google"><span class="job-open-badge">Open</span></div><h4>Software Intern</h4><p>Google Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Software Intern','Google Kenya')">Apply Now →</button></div>
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/safaricom.co.ke" onerror="this.src='https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=40&bold=true&rounded=true'" alt="Safaricom"><span class="job-open-badge">Open</span></div><h4>Data Analyst</h4><p>Safaricom · Nairobi</p><div class="dash-job-tags"><span>Attachment</span></div><button class="dash-apply-btn" onclick="applyJob('Data Analyst','Safaricom')">Apply Now →</button></div>
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/kcbgroup.com" onerror="this.src='https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=40&bold=true&rounded=true'" alt="KCB"><span class="job-open-badge">Open</span></div><h4>Finance Intern</h4><p>KCB Bank · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Finance Intern','KCB Bank')">Apply Now →</button></div>
+        <div class="dash-job-card"><div class="dash-job-top"><img src="https://logo.clearbit.com/microsoft.com" onerror="this.src='https://ui-avatars.com/api/?name=MS&background=00a4ef&color=fff&size=40&bold=true&rounded=true'" alt="Microsoft"><span class="job-open-badge">Open</span></div><h4>Cloud Intern</h4><p>Microsoft Kenya · Nairobi</p><div class="dash-job-tags"><span>Internship</span></div><button class="dash-apply-btn" onclick="applyJob('Cloud Intern','Microsoft Kenya')">Apply Now →</button></div>
+      </div>
+    </div>
+
+    <!-- ======= MESSAGES SECTION ======= -->
+    <div id="section-messages" style="display:none;">
+      <h2 class="section-dash-title">Messages</h2>
+      <div class="dash-card">
+        <div class="messages-layout">
+          <aside class="messages-sidebar-panel">
+            <div class="messages-toolbar">
+              <input type="text" id="messageSearch" placeholder="Search companies..." oninput="filterStudentMessages()">
+            </div>
+            <div class="messages-container" id="messageThreadList"></div>
+          </aside>
+
+          <section class="message-chat-panel">
+            <div class="message-panel-header">
+              <div class="message-panel-company">
+                <img id="activeMessageLogo" src="" alt="Company">
+                <div>
+                  <h3 id="activeMessageCompany">Select a message</h3>
+                  <p id="activeMessageRole">Conversation</p>
+                </div>
+              </div>
+              <span id="activeMessageStatus" class="message-status-pill">Inbox</span>
+            </div>
+
+            <div class="message-body" id="messageBody"></div>
+
+            <form class="message-compose" onsubmit="sendStudentMessage(event)">
+              <textarea id="messageInput" placeholder="Type your reply..." rows="2"></textarea>
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= CV & RESUME SECTION ======= -->
+    <div id="section-cvResume" style="display:none;">
+      <h2 class="section-dash-title">My CV & Resume</h2>
+      <div class="dash-two-col">
+        <div class="dash-card">
+          <h3 style="font-size:16px;font-weight:800;color:#111;margin-bottom:20px;">Upload CV/Resume</h3>
+          <div class="cv-upload-zone" onclick="document.getElementById('cvFileInput').click()">
+            <div style="font-size:48px;margin-bottom:10px;">📄</div>
+            <p style="font-weight:600;color:#111;margin-bottom:5px;">Click to upload or drag & drop</p>
+            <p style="font-size:12px;color:#888;">PDF, DOC, DOCX (Max 5MB)</p>
+            <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx" style="display:none;" onchange="uploadCV(event)">
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 style="font-size:16px;font-weight:800;color:#111;margin-bottom:20px;">My Documents</h3>
+          <div class="cv-list">
+            <div class="cv-item">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;background:#f0f0ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#111;">Resume_2026.pdf</div>
+                  <div style="font-size:11px;color:#888;">Uploaded Jan 15, 2026 · 245KB</div>
+                </div>
+              </div>
+              <button class="cv-action-btn">View</button>
+            </div>
+            <div class="cv-item">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;background:#f0f0ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#111;">Cover_Letter.docx</div>
+                  <div style="font-size:11px;color:#888;">Uploaded Jan 12, 2026 · 128KB</div>
+                </div>
+              </div>
+              <button class="cv-action-btn">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= PROFILE SECTION ======= -->
+    <div id="section-profile" style="display:none;">
+      <h2 class="section-dash-title">My Profile</h2>
+      
+      <div class="dash-card" style="margin-bottom:20px;text-align:center;">
+        <div class="profile-snap-avatar-wrap" style="margin:0 auto 15px;">
+          <img src="https://i.pravatar.cc/100?img=12" class="profile-snap-avatar" id="profileAvatar" alt="Profile">
+          <label class="snap-upload-btn" for="profileUpload">📷</label>
+          <input type="file" id="profileUpload" accept="image/*" onchange="previewAvatarAll(event)">
+        </div>
+        <h3 id="profileNameDisplay" style="font-size:20px;font-weight:900;color:#111;"></h3>
+        <p id="profileCourseDisplay" style="color:#888;font-size:13px;margin:5px 0 15px;"></p>
+        <div class="profile-snap-skills" id="profileSkillsDisplay">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="dash-two-col">
+        <div class="dash-card">
+          <h3 class="profile-section-title">📝 Basic Information</h3>
+          <div class="profile-form">
+            <div class="input-box"><input type="text" id="pName" placeholder="Full Name"></div>
+            <div class="input-box"><input type="email" id="pEmail" placeholder="Email Address"></div>
+            <div class="input-box"><input type="text" id="pPhone" placeholder="Phone Number"></div>
+            <div class="input-box"><input type="text" id="pUniversity" placeholder="University / College"></div>
+            <div class="input-box"><input type="text" id="pCourse" placeholder="Course / Program"></div>
+            <div class="input-box"><input type="text" id="pSkills" placeholder="Skills (comma separated)"></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 class="profile-section-title">🌐 Social & Portfolio Links</h3>
+          <div class="profile-form">
+            <div class="input-box"><input type="url" id="pLinkedIn" placeholder="LinkedIn Profile URL"></div>
+            <div class="input-box"><input type="url" id="pGitHub" placeholder="GitHub Profile URL"></div>
+            <div class="input-box"><input type="url" id="pPortfolio" placeholder="Portfolio Website URL"></div>
+            <div class="input-box"><input type="url" id="pTwitter" placeholder="Twitter/X Profile URL"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card" style="margin-top:20px;">
+        <h3 class="profile-section-title">💬 About Me</h3>
+        <textarea id="pBio" placeholder="Write a brief bio about yourself, your interests, career goals..." style="width:100%;padding:14px;border:2px solid #e5e7eb;border-radius:12px;font-size:14px;font-family:Inter,sans-serif;min-height:120px;resize:vertical;"></textarea>
+      </div>
+
+      <div class="dash-two-col" style="margin-top:20px;">
+        <div class="dash-card">
+          <h3 class="profile-section-title">🎓 Education History</h3>
+          <div class="edu-item">
+            <input type="text" id="pEduDegree" placeholder="Degree / Diploma" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;margin-bottom:8px;font-family:Inter,sans-serif;">
+            <input type="text" id="pEduSchool" placeholder="Institution Name" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;margin-bottom:8px;font-family:Inter,sans-serif;">
+            <input type="text" id="pEduYears" placeholder="Years (e.g. 2020-2024)" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;font-family:Inter,sans-serif;">
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 class="profile-section-title">💼 Work Experience</h3>
+          <div class="work-item">
+            <input type="text" id="pWorkTitle" placeholder="Job Title" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;margin-bottom:8px;font-family:Inter,sans-serif;">
+            <input type="text" id="pWorkCompany" placeholder="Company Name" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;margin-bottom:8px;font-family:Inter,sans-serif;">
+            <input type="text" id="pWorkYears" placeholder="Duration (e.g. Jan 2023 - Present)" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;font-family:Inter,sans-serif;">
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-two-col" style="margin-top:20px;">
+        <div class="dash-card">
+          <h3 class="profile-section-title">🏆 Certifications</h3>
+          <textarea id="pCertifications" placeholder="List your certifications (one per line)&#10;e.g. AWS Certified Developer&#10;Google Analytics Certified" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;font-family:Inter,sans-serif;min-height:100px;resize:vertical;"></textarea>
+        </div>
+        <div class="dash-card">
+          <h3 class="profile-section-title">🌍 Languages</h3>
+          <textarea id="pLanguages" placeholder="List languages you speak (one per line)&#10;e.g. English (Fluent)&#10;Swahili (Native)" style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:13px;font-family:Inter,sans-serif;min-height:100px;resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <button onclick="saveProfile()" style="width:100%;padding:16px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:white;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:20px;">💾 Save All Changes</button>
+    </div>
+
+    <!-- ======= SETTINGS SECTION ======= -->
+    <div id="section-settings" style="display:none;">
+      <h2 class="section-dash-title">Settings</h2>
+      <div class="dash-card" style="margin-bottom:20px;">
+        <h3 class="profile-section-title">🔔 Notifications</h3>
+        <div class="settings-option">
+          <div><strong>Email Notifications</strong><p style="font-size:12px;color:#888;margin-top:2px;">Receive email updates about applications and messages</p></div>
+          <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-option">
+          <div><strong>Job Recommendations</strong><p style="font-size:12px;color:#888;margin-top:2px;">Get personalized job suggestions based on your profile</p></div>
+          <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-option">
+          <div><strong>Application Updates</strong><p style="font-size:12px;color:#888;margin-top:2px;">Notify me when companies review my applications</p></div>
+          <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="dash-card" style="margin-bottom:20px;">
+        <h3 class="profile-section-title">🔒 Privacy</h3>
+        <div class="settings-option">
+          <div><strong>Profile Visibility</strong><p style="font-size:12px;color:#888;margin-top:2px;">Allow companies to find and view your profile</p></div>
+          <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-option">
+          <div><strong>Show Contact Information</strong><p style="font-size:12px;color:#888;margin-top:2px;">Display your email and phone on your public profile</p></div>
+          <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3 class="profile-section-title">⚠️ Account Actions</h3>
+        <button style="padding:12px 24px;background:#ef4444;color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;">Delete Account</button>
+      </div>
+    </div>
+
+  </div><!-- end main-content -->
+</div>
+
+<!-- APPLICATION POPUP -->
+<div id="dashAppPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeDashApp()">&times;</span>
+    <div class="popup-icon">📋</div>
+    <h2 id="dashJobTitle" style="text-align:center;font-size:20px;font-weight:800;margin-bottom:5px;"></h2>
+    <p id="dashCompanyName" style="text-align:center;color:#888;font-size:14px;margin-bottom:20px;"></p>
+    <form onsubmit="submitDashApp(event)" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="text" placeholder="Full Name" required style="padding:13px;border:2px solid #e5e7eb;border-radius:12px;font-size:14px;font-family:Inter,sans-serif;">
+      <input type="email" placeholder="Email Address" required style="padding:13px;border:2px solid #e5e7eb;border-radius:12px;font-size:14px;font-family:Inter,sans-serif;">
+      <label class="file-label">📎 Upload CV / Resume<input type="file" accept=".pdf,.doc,.docx"></label>
+      <button type="submit" class="submit-app-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="dashToast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="student-dashboard.js"></script>
+</body>
+</html>

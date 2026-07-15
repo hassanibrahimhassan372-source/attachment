@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Login – AttachLink</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<div class="login-container">
+  <form class="login-form" id="companyLoginForm" novalidate>
+
+    <div class="form-icon">🏢</div>
+    <h2>Company Login</h2>
+    <p class="form-sub">Sign in to manage your job postings</p>
+
+    <div class="input-box">
+      <input type="email" id="loginEmail" placeholder="Company Email" required>
+    </div>
+
+    <div class="input-box">
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <span class="show-btn" onclick="togglePass('loginPassword', this)">Show</span>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p class="bottom-text">
+      Don't have an account?
+      <a href="company-register.html">Register here</a>
+    </p>
+
+    <p class="bottom-text" style="margin-top:8px;">
+      <a href="index.html">← Back to Home</a>
+    </p>
+
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="company-login.js"></script>
+</body>
+</html>
