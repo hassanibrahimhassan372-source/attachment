@@ -469,6 +469,41 @@
     return true;
   }
 
+  async function listConversations(role) {
+    const user = await getSessionUser();
+    if (!client || !user) return [];
+    const ownerColumn = roleLabel(role) === 'company' ? 'company_id' : 'student_id';
+    const { data, error } = await client.from('conversations').select('*').eq(ownerColumn, user.id).order('updated_at', { ascending: false });
+    if (error) throw error;
+    return Promise.all((data || []).map(async function (conversation) {
+      const result = await client.from('messages').select('sender_role, body, created_at').eq('conversation_id', conversation.id).order('created_at');
+      if (result.error) throw result.error;
+      const messages = (result.data || []).map(function (message) {
+        return { from: message.sender_role, text: message.body, time: new Date(message.created_at).toLocaleString('en-KE') };
+      });
+      const isCompany = roleLabel(role) === 'company';
+      const person = isCompany ? conversation.student_name : conversation.company_name;
+      return {
+        id: conversation.id,
+        candidate: conversation.student_name,
+        company: conversation.company_name,
+        role: conversation.role || '',
+        status: conversation.status || 'Inbox',
+        avatar: 'https://ui-avatars.com/api/?name=' + encodeURIComponent(person || 'User') + '&background=4f46e5&color=fff&size=100&bold=true&rounded=true',
+        logo: 'https://ui-avatars.com/api/?name=' + encodeURIComponent(person || 'User') + '&background=4f46e5&color=fff&size=100&bold=true&rounded=true',
+        fallback: '', unread: Boolean(conversation.unread), messages: messages
+      };
+    }));
+  }
+
+  async function sendMessage(conversationId, role, body) {
+    const user = await getSessionUser();
+    if (!client || !user) throw new Error('Please sign in before sending a message.');
+    const { error } = await client.from('messages').insert({ conversation_id: conversationId, sender_id: user.id, sender_role: roleLabel(role), body: body });
+    if (error) throw error;
+    await client.from('conversations').update({ unread: true }).eq('id', conversationId);
+  }
+
   async function syncCompanyCache(companyName) {
     if (!client) return null;
     const jobs = await listCompanyJobs(companyName);
@@ -489,6 +524,8 @@
     listCompanyJobs,
     listCompanyApplications,
     updateApplicationStatus,
+    listConversations,
+    sendMessage,
     syncCompanyCache
   };
 })();

@@ -4,6 +4,7 @@ if(localStorage.getItem('loggedIn') !== 'student'){
 }
 
 const studentAuth = window.AttachLinkSupabase;
+let studentMessages = [];
 
 // ================= GREETING & DATE =================
 async function hydrateStudentState(){
@@ -14,6 +15,9 @@ async function hydrateStudentState(){
             localStorage.setItem('studentAccount', JSON.stringify(account));
             localStorage.setItem('loggedInName', account.name || 'Student');
         }
+        studentMessages = await studentAuth.listConversations('student');
+        renderStudentMessageList();
+        renderStudentConversation();
     } catch(err){
         console.warn('Student cache sync failed', err);
     }
@@ -233,16 +237,11 @@ const defaultStudentMessages = [];
 let activeStudentConversation = null;
 
 function getStudentMessages(){
-    const saved = localStorage.getItem('studentMessages');
-    if(saved){
-        try { return JSON.parse(saved); }
-        catch(e) { localStorage.removeItem('studentMessages'); }
-    }
-    return [];
+    return studentMessages;
 }
 
 function saveStudentMessages(conversations){
-    localStorage.setItem('studentMessages', JSON.stringify(conversations));
+    studentMessages = conversations;
 }
 
 function escapeHtml(value){
@@ -349,17 +348,10 @@ function sendStudentMessage(e){
     const conversation = conversations.find(function(item){ return item.id === activeStudentConversation; });
     if(!conversation) return;
 
-    conversation.messages.push({
-        from: 'student',
-        text: text,
-        time: 'Just now'
-    });
-    conversation.unread = false;
-    saveStudentMessages(conversations);
-    input.value = '';
-    renderStudentMessageList();
-    renderStudentConversation();
-    showDashToast('Message sent.');
+    studentAuth.sendMessage(conversation.id, 'student', text)
+        .then(function(){ return studentAuth.listConversations('student'); })
+        .then(function(messages){ studentMessages = messages; input.value = ''; renderStudentMessageList(); renderStudentConversation(); showDashToast('Message sent.'); })
+        .catch(function(err){ showDashToast(err.message || 'Could not send message.'); });
 }
 
 renderStudentMessageList();

@@ -43,6 +43,7 @@ async function hydrateCompanyState(){
             companyState.jobs = state.jobs || [];
             companyState.applications = state.applications || [];
         }
+        companyState.messages = await companyAuth.listConversations('company');
     } catch(err){
         console.warn('Company cache sync failed', err);
     }
@@ -264,12 +265,10 @@ function sendCompanyMessage(e){
     const conversations = getStore('companyMessages');
     const conversation = conversations.find(function(item){ return item.id === activeCompanyConversation; });
     if(!conversation) return;
-    conversation.messages.push({from:'company', text:text, time:'Just now'});
-    saveStore('companyMessages', conversations);
-    input.value = '';
-    renderCompanyMessageList();
-    renderCompanyConversation();
-    showCompanyToast('Message sent.');
+    companyAuth.sendMessage(conversation.id, 'company', text)
+        .then(function(){ return companyAuth.listConversations('company'); })
+        .then(function(messages){ companyState.messages = messages; input.value = ''; renderCompanyMessageList(); renderCompanyConversation(); showCompanyToast('Message sent.'); })
+        .catch(function(err){ showCompanyToast(err.message || 'Could not send message.'); });
 }
 
 function saveCompanyProfile(){
