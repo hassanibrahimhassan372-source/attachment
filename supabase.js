@@ -4,10 +4,7 @@
     loggedInName: 'loggedInName',
     studentAccount: 'studentAccount',
     companyAccount: 'companyAccount',
-    studentMessages: 'studentMessages',
-    companyJobs: 'companyJobs',
-    companyApplications: 'companyApplications',
-    companyMessages: 'companyMessages'
+    studentMessages: 'studentMessages'
   };
 
   const PLACEHOLDER_RE = /PASTE_SUPABASE|YOUR_SUPABASE/i;
@@ -380,29 +377,14 @@
       avatar: payload.avatar || account.avatarUrl || 'https://ui-avatars.com/api/?name=ST&background=4f46e5&color=fff&size=100&bold=true&rounded=true'
     };
 
-    if (client) {
-      const { error } = await client.from('applications').insert(record);
-      if (error) throw error;
-    }
-
-    const localApplications = readJson(STORAGE_KEYS.companyApplications, []);
-    localApplications.unshift({
-      id: String(Date.now()),
-      name: record.student_name,
-      avatar: record.avatar,
-      position: record.position,
-      school: record.school,
-      date: record.date,
-      status: record.status,
-      email: record.student_email,
-      interview: record.interview
-    });
-    writeJson(STORAGE_KEYS.companyApplications, localApplications);
-    return record;
+    if (!client || !user) throw new Error('Please sign in before submitting an application.');
+    const { data, error } = await client.from('applications').insert(record).select().single();
+    if (error) throw error;
+    return data;
   }
 
-  async function listCompanyJobs(companyName, fallbackJobs) {
-    if (!client || !companyName) return clone(fallbackJobs || []);
+  async function listCompanyJobs(companyName) {
+    if (!client || !companyName) return [];
     const user = await getSessionUser();
     const query = client
       .from('jobs')
@@ -411,8 +393,8 @@
     const { data, error } = user
       ? await query.eq('company_id', user.id)
       : await query.eq('company_name', companyName);
-    if (error) return clone(fallbackJobs || []);
-    if (!data || !data.length) return clone(fallbackJobs || []);
+    if (error) throw error;
+    if (!data || !data.length) return [];
     return data.map(function (job) {
       return {
         id: job.id,
@@ -447,30 +429,14 @@
       description: job.description || ''
     };
 
-    if (client) {
-      const { error } = await client.from('jobs').insert(record);
-      if (error) throw error;
-    }
-
-    const jobs = readJson(STORAGE_KEYS.companyJobs, []);
-    jobs.unshift({
-      id: String(Date.now()),
-      title: record.title,
-      type: record.type,
-      location: record.location,
-      department: record.department,
-      deadline: record.deadline,
-      slots: record.slots,
-      applicants: record.applicants_count,
-      status: record.status,
-      description: record.description
-    });
-    writeJson(STORAGE_KEYS.companyJobs, jobs);
-    return record;
+    if (!client || !user) throw new Error('Please sign in as a company before posting a job.');
+    const { data, error } = await client.from('jobs').insert(record).select().single();
+    if (error) throw error;
+    return data;
   }
 
-  async function listCompanyApplications(companyName, fallbackApps) {
-    if (!client || !companyName) return clone(fallbackApps || []);
+  async function listCompanyApplications(companyName) {
+    if (!client || !companyName) return [];
     const user = await getSessionUser();
     const query = client
       .from('applications')
@@ -479,7 +445,8 @@
     const { data, error } = user
       ? await query.eq('company_id', user.id)
       : await query.eq('company_name', companyName);
-    if (error || !data || !data.length) return clone(fallbackApps || []);
+    if (error) throw error;
+    if (!data || !data.length) return [];
     return data.map(function (app) {
       return {
         id: app.id,
@@ -502,15 +469,10 @@
     return true;
   }
 
-  async function syncCompanyCache(companyName, fallbackJobs, fallbackApplications, fallbackMessages) {
+  async function syncCompanyCache(companyName) {
     if (!client) return null;
-    const jobs = await listCompanyJobs(companyName, fallbackJobs);
-    const applications = await listCompanyApplications(companyName, fallbackApplications);
-    if (jobs && jobs.length) writeJson(STORAGE_KEYS.companyJobs, jobs);
-    if (applications && applications.length) writeJson(STORAGE_KEYS.companyApplications, applications);
-    if (fallbackMessages && !readJson(STORAGE_KEYS.companyMessages, null)) {
-      writeJson(STORAGE_KEYS.companyMessages, fallbackMessages);
-    }
+    const jobs = await listCompanyJobs(companyName);
+    const applications = await listCompanyApplications(companyName);
     return { jobs, applications };
   }
 

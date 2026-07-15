@@ -6,36 +6,17 @@ if(localStorage.getItem('loggedIn') !== 'company'){
 const companyAuth = window.AttachLinkSupabase;
 
 const companySections = ['overview','postJob','jobPosts','applications','shortlisted','messages','profile','settings'];
-const defaultJobs = [
-    {id:'software-intern', title:'Software Intern', type:'Internship', location:'Nairobi', department:'Engineering', deadline:'2026-07-30', slots:4, applicants:18, status:'Open', description:'Support web app development and QA tasks.'},
-    {id:'data-analyst', title:'Data Analyst', type:'Attachment', location:'Nairobi HQ', department:'Analytics', deadline:'2026-07-24', slots:3, applicants:12, status:'Open', description:'Assist with reporting dashboards and data cleanup.'},
-    {id:'finance-intern', title:'Finance Intern', type:'Internship', location:'Westlands', department:'Finance', deadline:'2026-08-05', slots:2, applicants:8, status:'Open', description:'Support reconciliation, invoicing, and budget tracking.'},
-    {id:'marketing-assistant', title:'Marketing Assistant', type:'Attachment', location:'Remote', department:'Marketing', deadline:'2026-07-18', slots:2, applicants:7, status:'Closing Soon', description:'Help prepare campaigns, social reports, and creative briefs.'}
-];
-const defaultApplications = [
-    {id:'john', name:'John Mwangi', avatar:'https://i.pravatar.cc/100?img=11', position:'Software Intern', school:'University of Nairobi', date:'Jan 10, 2026', status:'Reviewed', email:'john@email.com', interview:'Tue, 10:00 AM'},
-    {id:'aisha', name:'Aisha Omar', avatar:'https://i.pravatar.cc/100?img=32', position:'Data Analyst', school:'JKUAT', date:'Jan 12, 2026', status:'Pending', email:'aisha@email.com', interview:'Not scheduled'},
-    {id:'brian', name:'Brian Otieno', avatar:'https://i.pravatar.cc/100?img=15', position:'Finance Intern', school:'KCA University', date:'Jan 14, 2026', status:'Shortlisted', email:'brian@email.com', interview:'Thu, 2:00 PM'},
-    {id:'mary', name:'Mary Wanjiku', avatar:'https://i.pravatar.cc/100?img=47', position:'Marketing Assistant', school:'Kenyatta University', date:'Jan 15, 2026', status:'Shortlisted', email:'mary@email.com', interview:'Fri, 11:30 AM'},
-    {id:'kevin', name:'Kevin Maina', avatar:'https://i.pravatar.cc/100?img=53', position:'Software Intern', school:'Strathmore University', date:'Jan 16, 2026', status:'Pending', email:'kevin@email.com', interview:'Not scheduled'}
-];
-const defaultCompanyMessages = [
-    {id:'john', candidate:'John Mwangi', role:'Software Intern', status:'Reviewed', avatar:'https://i.pravatar.cc/100?img=11', unread:true, messages:[{from:'candidate', text:'Hello, I have attached my CV and university letter for review.', time:'2 hours ago'}, {from:'company', text:'Thanks John. We are reviewing your documents and will update you soon.', time:'1 hour ago'}]},
-    {id:'mary', candidate:'Mary Wanjiku', role:'Marketing Assistant', status:'Interview', avatar:'https://i.pravatar.cc/100?img=47', unread:false, messages:[{from:'candidate', text:'Friday at 11:30 AM works well for my interview.', time:'1 day ago'}]},
-    {id:'aisha', candidate:'Aisha Omar', role:'Data Analyst Attachment', status:'Pending', avatar:'https://i.pravatar.cc/100?img=32', unread:true, messages:[{from:'candidate', text:'Could you confirm whether the attachment is hybrid or fully on-site?', time:'3 days ago'}]}
-];
+const companyState = { jobs: [], applications: [], messages: [] };
 let activeCompanyConversation = null;
 
 function getStore(key, fallback){
-    const saved = localStorage.getItem(key);
-    if(saved){
-        try { return JSON.parse(saved); }
-        catch(e){ localStorage.removeItem(key); }
-    }
-    localStorage.setItem(key, JSON.stringify(fallback));
-    return JSON.parse(JSON.stringify(fallback));
+    const stateKey = {companyJobs:'jobs', companyApplications:'applications', companyMessages:'messages'}[key];
+    return stateKey ? companyState[stateKey] : [];
 }
-function saveStore(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function saveStore(key, value){
+    const stateKey = {companyJobs:'jobs', companyApplications:'applications', companyMessages:'messages'}[key];
+    if(stateKey) companyState[stateKey] = value;
+}
 function escapeHtml(value){
     return String(value).replace(/[&<>"']/g, function(ch){
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch];
@@ -57,7 +38,11 @@ async function hydrateCompanyState(){
             localStorage.setItem('loggedInName', account.name || 'Company');
         }
         const companyName = (account && account.name) || localStorage.getItem('loggedInName') || 'Company';
-        await companyAuth.syncCompanyCache(companyName, defaultJobs, defaultApplications, defaultCompanyMessages);
+        const state = await companyAuth.syncCompanyCache(companyName);
+        if(state){
+            companyState.jobs = state.jobs || [];
+            companyState.applications = state.applications || [];
+        }
     } catch(err){
         console.warn('Company cache sync failed', err);
     }
@@ -145,7 +130,7 @@ document.addEventListener('click', function(e){
 });
 
 function renderCompanyJobs(){
-    const jobs = getStore('companyJobs', defaultJobs);
+    const jobs = getStore('companyJobs');
     const html = jobs.map(function(job){
         return `<div class="dash-job-card company-job-card">
             <div class="dash-job-top"><div class="company-job-icon">${escapeHtml(job.department.slice(0,2).toUpperCase())}</div><span class="job-open-badge">${escapeHtml(job.status)}</span></div>
@@ -163,7 +148,7 @@ function renderCompanyJobs(){
 
 function submitCompanyJob(e){
     e.preventDefault();
-    const jobs = getStore('companyJobs', defaultJobs);
+    const jobs = getStore('companyJobs');
     const companyAccount = JSON.parse(localStorage.getItem('companyAccount') || '{}');
     const companyName = companyAccount.name || localStorage.getItem('loggedInName') || 'Company';
     const title = document.getElementById('jobTitle').value.trim();
@@ -173,20 +158,15 @@ function submitCompanyJob(e){
     const deadline = document.getElementById('jobDeadline').value;
     const slots = document.getElementById('jobSlots').value;
     const description = document.getElementById('jobDescription').value.trim();
-    jobs.unshift({id:Date.now().toString(), title:title, type:type, location:location, department:department, deadline:deadline, slots:slots, applicants:0, status:'Open', description:description});
-    saveStore('companyJobs', jobs);
-    if(companyAuth && companyAuth.createJob){
-        companyAuth.createJob(companyName, {title:title, type:type, location:location, department:department, deadline:deadline, slots:slots, applicants:0, status:'Open', description:description})
-            .catch(function(err){ console.warn('Failed to save job to Supabase', err); });
-    }
-    e.target.reset();
-    renderCompanyJobs();
-    showCompanyToast('Job post published successfully.');
-    showCompanySection('jobPosts', null);
+    if(!companyAuth || !companyAuth.createJob) return;
+    companyAuth.createJob(companyName, {title:title, type:type, location:location, department:department, deadline:deadline, slots:slots, applicants:0, status:'Open', description:description})
+        .then(function(){ return companyAuth.listCompanyJobs(companyName); })
+        .then(function(jobs){ companyState.jobs = jobs; e.target.reset(); renderCompanyJobs(); showCompanyToast('Job post published successfully.'); showCompanySection('jobPosts', null); })
+        .catch(function(err){ showCompanyToast(err.message || 'Could not publish job.'); });
 }
 
 function renderCompanyApplications(){
-    const applications = getStore('companyApplications', defaultApplications);
+    const applications = getStore('companyApplications');
     const searchEl = document.getElementById('applicationSearch');
     const filterEl = document.getElementById('applicationFilter');
     const search = (searchEl ? searchEl.value : '').toLowerCase().trim();
@@ -214,7 +194,7 @@ function applicationRow(app, actions){
     </tr>`;
 }
 function updateApplicationStatus(id, status){
-    const applications = getStore('companyApplications', defaultApplications);
+    const applications = getStore('companyApplications');
     const app = applications.find(function(item){ return item.id === id; });
     if(!app) return;
     app.status = status;
@@ -228,7 +208,7 @@ function updateApplicationStatus(id, status){
     showCompanyToast(app.name + ' marked as ' + status + '.');
 }
 function renderShortlistedCandidates(){
-    const applications = getStore('companyApplications', defaultApplications).filter(function(app){ return app.status === 'Shortlisted'; });
+    const applications = getStore('companyApplications').filter(function(app){ return app.status === 'Shortlisted'; });
     const body = document.getElementById('shortlistedCandidates');
     if(!body) return;
     body.innerHTML = applications.map(function(app){
@@ -239,7 +219,7 @@ function renderShortlistedCandidates(){
 function renderCompanyMessageList(){
     const list = document.getElementById('companyMessageThreadList');
     if(!list) return;
-    const conversations = getStore('companyMessages', defaultCompanyMessages);
+    const conversations = getStore('companyMessages');
     const searchInput = document.getElementById('companyMessageSearch');
     const search = (searchInput ? searchInput.value : '').toLowerCase().trim();
     const filtered = conversations.filter(function(item){ return item.candidate.toLowerCase().includes(search) || item.role.toLowerCase().includes(search); });
@@ -250,7 +230,7 @@ function renderCompanyMessageList(){
     }).join('') || '<div class="message-empty">No messages found.</div>';
 }
 function renderCompanyConversation(){
-    const conversations = getStore('companyMessages', defaultCompanyMessages);
+    const conversations = getStore('companyMessages');
     const conversation = conversations.find(function(item){ return item.id === activeCompanyConversation; });
     const body = document.getElementById('companyMessageBody');
     if(!body) return;
@@ -265,7 +245,7 @@ function renderCompanyConversation(){
     body.scrollTop = body.scrollHeight;
 }
 function openCompanyConversation(id){
-    const conversations = getStore('companyMessages', defaultCompanyMessages);
+    const conversations = getStore('companyMessages');
     const conversation = conversations.find(function(item){ return item.id === id; });
     if(!conversation) return;
     activeCompanyConversation = id;
@@ -281,7 +261,7 @@ function sendCompanyMessage(e){
     if(!input || !activeCompanyConversation) return;
     const text = input.value.trim();
     if(!text){ showCompanyToast('Please type a message first.'); return; }
-    const conversations = getStore('companyMessages', defaultCompanyMessages);
+    const conversations = getStore('companyMessages');
     const conversation = conversations.find(function(item){ return item.id === activeCompanyConversation; });
     if(!conversation) return;
     conversation.messages.push({from:'company', text:text, time:'Just now'});

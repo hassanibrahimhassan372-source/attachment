@@ -126,16 +126,23 @@ returns boolean
 language sql
 stable
 as $$
-  select exists (
-    select 1
-    from public.profiles p
-    where p.id = auth.uid()
-      and p.role = 'company'
-      and (
-        p.id = target_company_id
-        or p.full_name = target_company_name
-      )
-  );
+  select auth.uid() = target_company_id
+    and exists (
+      select 1 from public.profiles p
+      where p.id = auth.uid() and p.role = 'company'
+    );
+$$;
+
+create or replace function public.protect_profile_identity()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.id <> old.id or new.role <> old.role or new.email <> old.email then
+    raise exception 'Profile identity fields cannot be changed here';
+  end if;
+  return new;
+end;
 $$;
 
 create or replace function public.handle_new_user()
@@ -186,6 +193,11 @@ drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
 before update on public.profiles
 for each row execute function public.touch_updated_at();
+
+drop trigger if exists trg_profiles_protect_identity on public.profiles;
+create trigger trg_profiles_protect_identity
+before update on public.profiles
+for each row execute function public.protect_profile_identity();
 
 drop trigger if exists trg_student_profiles_updated_at on public.student_profiles;
 create trigger trg_student_profiles_updated_at

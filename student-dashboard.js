@@ -229,46 +229,7 @@ if(dashAppPopup){
 }
 
 // ================= STUDENT MESSAGES =================
-const defaultStudentMessages = [
-    {
-        id: 'google',
-        company: 'Google Kenya',
-        role: 'Software Intern',
-        status: 'Interview',
-        logo: 'https://logo.clearbit.com/google.com',
-        fallback: 'https://ui-avatars.com/api/?name=GK&background=4285f4&color=fff&size=48&bold=true&rounded=true',
-        unread: true,
-        messages: [
-            {from:'company', text:"Thank you for applying. We reviewed your profile and would like to schedule an interview next week.", time:'2 hours ago'},
-            {from:'company', text:'Please share your availability for Tuesday or Wednesday between 10:00 AM and 2:00 PM.', time:'2 hours ago'}
-        ]
-    },
-    {
-        id: 'safaricom',
-        company: 'Safaricom',
-        role: 'Data Analyst Attachment',
-        status: 'Under review',
-        logo: 'https://logo.clearbit.com/safaricom.co.ke',
-        fallback: 'https://ui-avatars.com/api/?name=SF&background=00a651&color=fff&size=48&bold=true&rounded=true',
-        unread: false,
-        messages: [
-            {from:'company', text:"Your application is currently under review. We'll get back to you within 5-7 business days.", time:'1 day ago'}
-        ]
-    },
-    {
-        id: 'kcb',
-        company: 'KCB Bank',
-        role: 'Finance Intern',
-        status: 'Shortlisted',
-        logo: 'https://logo.clearbit.com/kcbgroup.com',
-        fallback: 'https://ui-avatars.com/api/?name=KCB&background=006940&color=fff&size=48&bold=true&rounded=true',
-        unread: true,
-        messages: [
-            {from:'company', text:"Congratulations! You've been shortlisted for the Finance Intern position.", time:'3 days ago'},
-            {from:'company', text:'Please confirm that your CV and university attachment letter are ready for review.', time:'3 days ago'}
-        ]
-    }
-];
+const defaultStudentMessages = [];
 let activeStudentConversation = null;
 
 function getStudentMessages(){
@@ -277,8 +238,7 @@ function getStudentMessages(){
         try { return JSON.parse(saved); }
         catch(e) { localStorage.removeItem('studentMessages'); }
     }
-    localStorage.setItem('studentMessages', JSON.stringify(defaultStudentMessages));
-    return JSON.parse(JSON.stringify(defaultStudentMessages));
+    return [];
 }
 
 function saveStudentMessages(conversations){
