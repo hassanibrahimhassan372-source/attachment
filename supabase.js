@@ -294,9 +294,15 @@
     if (error) throw error;
     const user = data.user || null;
     if (user) {
-      await upsertRemoteProfile(user.id, cleanRole, account);
-      const sessionAccount = await loadRemoteAccount(cleanRole);
-      if (sessionAccount) cacheAccount(cleanRole, sessionAccount);
+      // The auth.users trigger creates the initial profile. When email
+      // confirmation is enabled, signUp returns no session, so an immediate
+      // browser upsert would be blocked by RLS.
+      cacheAccount(cleanRole, account);
+      if (data.session) {
+        await upsertRemoteProfile(user.id, cleanRole, account);
+        const sessionAccount = await loadRemoteAccount(cleanRole);
+        if (sessionAccount) cacheAccount(cleanRole, sessionAccount);
+      }
     } else {
       cacheAccount(cleanRole, account);
     }
